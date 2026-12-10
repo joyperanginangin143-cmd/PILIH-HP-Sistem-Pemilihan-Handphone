@@ -1,7 +1,9 @@
 import model.*;
+import basisdata.*;
+import eksepsi.*;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws KesalahanBasisDataException {
         Handphone hp1 = new Handphone("XM-02", "Redmi 13C", 6, 128, "MediaTek Helio G85", 
                     48, "IPS LCD", 90, 5000, 8, "50 MP AI", 50, 18, 1499000);
         Handphone hp2 = new Handphone("XM-01", "Redmi A3", 4, 128, "MediaTek Helio G36",
@@ -14,5 +16,10 @@ public class Main {
         
         // Contoh kebutuhan
         System.out.println("Kebutuhan: " + Kebutuhan.GAMING + ", " + Kebutuhan.FOTOGRAFI_KONTEN + ", " + Kebutuhan.HARIAN);
+        
+        // Mengoneksikan netbeans ke database
+        System.out.println("Koneksi MySQL " + (KoneksiDB.getInstance().ujiKoneksi() ? " Terhubung " : " Gagal " ));
+        HandphoneDAO dao = DAOFactory.buatHandphoneDAO(DAOFactory.Sumber.MYSQL);
+        System.out.println("Handphone yang tersedia adalah " + dao.semua().size());   
     }
 }
