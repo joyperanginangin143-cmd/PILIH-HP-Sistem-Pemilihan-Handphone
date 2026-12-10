@@ -11,5 +11,8 @@ public class Main {
         System.out.println("Handphone 1: " + hp1);
         System.out.println("Handphone 2: " + hp2);
         System.out.println("Handphone 3: " + hp3);
+        
+        // Contoh kebutuhan
+        System.out.println("Kebutuhan: " + Kebutuhan.GAMING + ", " + Kebutuhan.FOTOGRAFI_KONTEN + ", " + Kebutuhan.HARIAN);
     }
 }
