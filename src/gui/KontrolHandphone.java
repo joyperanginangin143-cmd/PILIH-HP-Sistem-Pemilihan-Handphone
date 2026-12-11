@@ -20,5 +20,9 @@ public class KontrolHandphone {
         return dao.cari(kata.trim());
     }
 
+    public List<Handphone> pilihRekomendasi(Kebutuhan kebutuhan, long budget) {
+        return spk.rekomendasi(semuaHp, kebutuhan, budget);
+    }
+
     public LayananSPK getSpk() { return spk; }
 }

@@ -64,18 +64,23 @@ public class JendelaUtama extends JFrame {
         banner.add(ikonHp, BorderLayout.WEST);
         banner.add(teksBanner, BorderLayout.CENTER);
 
-        // Panel Kontrol Atas (Mirip SIPALAB: Input Cari + 3 Tombol)
+        // Panel Kontrol Atas
         JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelTombol.setBackground(Color.WHITE);
         JButton tombolCari = buatTombol("Cari", new Color(51, 65, 85));
-     
+        JButton tombolPilih = buatTombol("Pilih HP", WARNA_AKSEN);
+        JButton tombolBandingkan = buatTombol("Bandingkan HP", new Color(14, 116, 144));
+        
         tombolCari.addActionListener(e -> aksiCari());
         isiCari.addActionListener(e -> aksiCari());
-      
+        tombolPilih.addActionListener(e -> aksiPilihHP());
+        tombolBandingkan.addActionListener(e -> aksiBandingkanHp());
 
         panelTombol.add(new JLabel("Cari HP:"));
         panelTombol.add(isiCari);
         panelTombol.add(tombolCari);
+        panelTombol.add(tombolPilih);
+        panelTombol.add(tombolBandingkan);
 
         JPanel atas = new JPanel(new BorderLayout());
         atas.add(banner, BorderLayout.NORTH);
@@ -132,5 +137,17 @@ public class JendelaUtama extends JFrame {
         } catch (Exception e) { JOptionPane.showMessageDialog(this, e.getMessage()); }
     }
 
- 
+    private void aksiPilihHP() {
+        // Di Commit 4 sementara tampilkan info, lalu diganti DialogPilihHP pada Commit 5
+        DialogPilihHp dialog = new DialogPilihHp(this, kontrol);
+        dialog.setVisible(true);
+        if (dialog.getHasilFilter() != null) {
+            modelTabel.muat(dialog.getHasilFilter());
+            labelStatus.setText("Menampilkan " + dialog.getHasilFilter().size() + " rekomendasi HP sesuai kebutuhan & budget.");
+        }
+    }
+
+    private void aksiBandingkanHp() {
+        new DialogBandingkanHp(this, kontrol).setVisible(true);
+    }
 }
