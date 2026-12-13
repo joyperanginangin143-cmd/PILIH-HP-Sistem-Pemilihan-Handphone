@@ -24,19 +24,45 @@ public class LayananSPK {
         return cocok;
     }
 
+    private String keteranganKebutuhan(Kebutuhan k) {
+        return switch (k) {
+            case GAMING -> "Gaming (performa & multitasking lancar)";
+            case FOTOGRAFI_KONTEN -> "Fotografi & Pembuatan Konten (kamera tajam & layar akurat)";
+            case HARIAN -> "Kebutuhan Dasar Harian (chat, belajar, kantoran, sosmed)";
+        };
+    }
+
     public List<String> daftarKebutuhanTercover(Handphone hp) {
-        List<String> cover = new ArrayList<>();
+        List<Kebutuhan> tercover = new ArrayList<>();
+
         if (hp.getSkorProsesor() >= 70 && hp.getRamGb() >= 8) {
-            cover.add("Gaming (performa & multitasking lancar)");
+            tercover.add(Kebutuhan.GAMING);
         }
         if (hp.getSkorKamera() >= 72 && hp.getJenisLayar().toUpperCase().contains("AMOLED")) {
-            cover.add("Fotografi & Pembuatan Konten (kamera tajam & layar akurat)");
+            tercover.add(Kebutuhan.FOTOGRAFI_KONTEN);
         }
         if (hp.getBateraiMah() >= 4500 && hp.getStorageGb() >= 128) {
-            cover.add("Kebutuhan Dasar Harian (chat, belajar, kantoran, sosmed)");
+            tercover.add(Kebutuhan.HARIAN);
         }
-        if (cover.isEmpty()) cover.add("Kebutuhan Dasar Ringan (komunikasi & browsing)");
-        return cover;
+
+        List<String> hasil = new ArrayList<>();
+        if (tercover.isEmpty()) {
+            double skor = pilihStrategi(Kebutuhan.HARIAN).hitungSkor(hp);
+            hasil.add("Kebutuhan Dasar Ringan (komunikasi & browsing) — Skor: " + String.format("%.1f / 100", skor));
+            return hasil;
+        }
+
+        // Urutkan kebutuhan yang dicover dari skor tertinggi ke terendah
+        tercover.sort((a, b) -> Double.compare(
+                pilihStrategi(b).hitungSkor(hp),
+                pilihStrategi(a).hitungSkor(hp)
+        ));
+
+        for (Kebutuhan k : tercover) {
+            double skor = pilihStrategi(k).hitungSkor(hp);
+            hasil.add(keteranganKebutuhan(k) + " — Skor: " + String.format("%.1f / 100", skor));
+        }
+        return hasil;
     }
 
     public String analisisIndividu(Handphone utama, Handphone pembanding) {
@@ -80,8 +106,14 @@ public class LayananSPK {
         }
         if (!adaKurang) sb.append("- Tidak ada kekurangan signifikan dibanding lawannya.\n");
 
-        sb.append("\n Kebutuhan yang bisa dicover : \n");
-        for (String k : daftarKebutuhanTercover(utama)) sb.append("• ").append(k).append("\n");
+        List<String> kebutuhanTercover = daftarKebutuhanTercover(utama);
+        sb.append("\nSkor Kecocokan Tertinggi : ")
+          .append(kebutuhanTercover.get(0)).append("\n");
+
+        sb.append("\nKebutuhan yang bisa dicover :\n");
+        for (String k : kebutuhanTercover) {
+            sb.append("• ").append(k).append("\n");
+        }
         return sb.toString();
     }
 }

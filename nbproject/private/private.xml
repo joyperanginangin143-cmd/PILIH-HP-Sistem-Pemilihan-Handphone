@@ -3,7 +3,11 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiGaming.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiKebutuhanHarian.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiRekomendasi.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiFotografiKonten.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/layanan/LayananSPK.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/model/Handphone.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/eksepsi/PilihHpException.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/eksepsi/KesalahanBasisDataException.java</file>
@@ -13,10 +17,12 @@
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/basisdata/KoneksiDB.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/Main.java</file>
             <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/model/Kebutuhan.java</file>
-            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiGaming.java</file>
-            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiFotografiKonten.java</file>
-            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/aturan/StrategiKebutuhanHarian.java</file>
-            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/layanan/LayananSPK.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/gui/ModelTabelHandphone.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/Aplikasi.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/gui/KontrolHandphone.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/gui/JendelaUtama.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/gui/DialogPilihHp.java</file>
+            <file>file:/C:/Users/USER/Downloads/OneDrive/Dokumen/NetBeansProjects/UAS_PILIH-HP/src/gui/DialogBandingkanHp.java</file>
         </group>
     </open-files>
 </project-private>
