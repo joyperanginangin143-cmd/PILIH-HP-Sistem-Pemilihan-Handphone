@@ -23,8 +23,7 @@ public class JendelaUtama extends JFrame {
     private static final Color WARNA_AKSEN = new Color(255, 105, 0);
     private static final Color WARNA_LATAR = new Color(241, 245, 249);
     private static final Color WARNA_GARIS = new Color(226, 232, 240);
-    private static final Color WARNA_TEKS_SEKUNDER = new Color(100, 116, 139);
-
+   
     public JendelaUtama(KontrolHandphone kontrol) {
         super("PILIH-HP | Sistem Pendukung Keputusan memilih Handphone Xiaomi");
         this.kontrol = kontrol;
@@ -254,7 +253,7 @@ public class JendelaUtama extends JFrame {
             List<Handphone> hasil = kontrol.cari(isiCari.getText());
             modelTabel.muat(hasil);
             aturLebarKolom();
-            labelStatus.setText("Menampilkan " + hasil.size() + " hasil pencarian untuk " + kata);
+            labelStatus.setText("Menampilkan " + hasil.size() + " hasil pencarian untuk \"" + kata + "\"");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
@@ -268,7 +267,7 @@ public class JendelaUtama extends JFrame {
             modelTabel.muatDenganSkor(dialog.getHasilFilter(), keb);
             aturLebarKolom();
             labelStatus.setText("Menampilkan " + dialog.getHasilFilter().size() +
-                    " rekomendasi Handphone sesuai kebutuhan " + keb.getLabel().toLowerCase() + " & budget.");
+                    " rekomendasi Handphone sesuai kebutuhan " + keb.getLabel().toLowerCase() + " & Budget yang dimiliki");
         }
     }
 

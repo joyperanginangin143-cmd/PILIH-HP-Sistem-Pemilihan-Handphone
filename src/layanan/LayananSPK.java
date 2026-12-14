@@ -107,9 +107,7 @@ public class LayananSPK {
         if (!adaKurang) sb.append("- Tidak ada kekurangan signifikan dibanding lawannya.\n");
 
         List<String> kebutuhanTercover = daftarKebutuhanTercover(utama);
-        sb.append("\nSkor Kecocokan Tertinggi : ")
-          .append(kebutuhanTercover.get(0)).append("\n");
-
+      
         sb.append("\nKebutuhan yang bisa dicover :\n");
         for (String k : kebutuhanTercover) {
             sb.append("• ").append(k).append("\n");

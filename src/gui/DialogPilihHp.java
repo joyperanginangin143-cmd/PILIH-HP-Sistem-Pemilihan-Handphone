@@ -21,7 +21,7 @@ public class DialogPilihHp extends JDialog {
     private static final Color WARNA_GARIS = new Color(226, 232, 240);
 
     public DialogPilihHp(JFrame induk, KontrolHandphone kontrol) {
-        super(induk, "Pilih HP Sesuai Kebutuhan & Budget", true);
+        super(induk, "Pilih HP Sesuai Kebutuhan & Budget yang dimiliki", true);
         this.kontrol = kontrol;
         susunTampilan();
         pack();
